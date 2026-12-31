@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ur-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kokab ke Sitare</title>
+<meta name="claude:search" content="A birthday greeting in Roman Urdu on a night sky. Stars fly together to spell a name, tapping five stars reveals messages, then a birthday wish appears with fireworks.">
+<style>
+body{margin:0;min-height:100vh;background:#070720;background-image:linear-gradient(#070720,#1d1148 60%,#4a1942);color:#fff;font:17px/1.6 system-ui,sans-serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:620px;margin:0 auto;padding:20px;min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.hide{display:none!important}
+button{font:inherit;cursor:pointer}
+#start{margin:auto;background:none;border:0;color:#ffe9a8;font-size:26px}
+#start b{display:block;font-size:110px;animation:tw 1.2s ease-in-out infinite alternate}
+#count{margin:auto;font:italic bold 140px Georgia,serif;color:#ffb3c6}
+#stars{display:flex;gap:6px;justify-content:center}
+#stars button{background:none;border:0;color:#ffe9a8;font-size:46px;padding:4px 8px;animation:tw 1.4s ease-in-out infinite alternate}
+#stars button.lit{color:#ff8fab;animation:none}
+@keyframes tw{from{opacity:.55;transform:scale(.88)}to{opacity:1;transform:scale(1.12)}}
+#msg{min-height:4.8em;font:italic 23px/1.5 Georgia,serif;color:#ffd6e0}
+#msg.in,#end{animation:up .8s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+#end{background:#fff5f7;color:#4a0a1f;border-radius:20px;padding:20px;font-family:Georgia,serif}
+#end h1{margin:0 0 8px;color:#c9184a}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+#moon{position:fixed;top:12px;right:14px;z-index:2;background:none;border:0;font-size:58px;filter:drop-shadow(0 0 14px #ffe9a8);animation:tw 2s ease-in-out infinite alternate}
+#shoot{position:fixed;top:30%;left:0;z-index:2;background:none;border:0;color:#ffe9a8;font-size:34px;padding:14px;white-space:nowrap;animation:shoot 7s linear infinite}
+#shoot::after{content:'';display:inline-block;width:70px;height:3px;vertical-align:middle;background:linear-gradient(90deg,#ffe9a8,transparent)}
+@keyframes shoot{0%{transform:translate(105vw,-12vh)}60%,100%{transform:translate(-160px,22vh)}}
+#khat,#wish{position:fixed;left:16px;right:16px;top:18%;z-index:4;max-width:420px;margin:auto;background:#fff5f7;color:#4a0a1f;border-radius:20px;padding:20px;font-family:Georgia,serif;box-shadow:0 0 40px #000a;animation:up .6s ease-out}
+#khat button,#wish button{border:0;border-radius:99px;padding:10px 24px;background:#c9184a;color:#fff}
+.fl{position:fixed;bottom:-60px;z-index:3;pointer-events:none;animation:rise linear forwards}
+@keyframes rise{50%{transform:translate(30px,-55vh)}to{transform:translate(-20px,-115vh)}}
+.tp{position:fixed;z-index:5;pointer-events:none;animation:pop 1s ease-out forwards}
+@keyframes pop{to{transform:translateY(-60px) scale(2);opacity:0}}
+.bf svg{display:block;overflow:visible}
+.wing{transform-origin:25px 20px;animation:flap .28s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.2)}}
+.bf{position:fixed;z-index:2;pointer-events:none;animation:fly 14s ease-in-out infinite}
+@keyframes fly{25%{transform:translate(30vw,-12vh) rotate(15deg)}50%{transform:translate(-10vw,-22vh) rotate(-15deg)}75%{transform:translate(20vw,10vh) rotate(10deg)}}
+#cake{display:flex;flex-direction:column;align-items:center;margin:auto;background:none;border:0;width:220px;padding:44px 0 0}
+.tier{display:block;position:relative;border-radius:14px 14px 6px 6px;height:50px;background:linear-gradient(90deg,#b3164a,#ff6f91 45%,#b3164a)}
+.tier::before{content:'';position:absolute;left:0;right:0;top:0;height:22px;border-radius:14px 14px 0 0;background:radial-gradient(circle at 11px 12px,#fff8ee 10px,transparent 11px) 0 0/22px 22px repeat-x,linear-gradient(#fff8ee 12px,transparent 12px)}
+.t1{width:130px}.t2{width:200px}
+.plate{width:220px;height:12px;border-radius:50%;background:linear-gradient(#fff,#b9b4c7)}
+.candle{position:relative;display:block;width:12px;height:42px;background:repeating-linear-gradient(45deg,#ffd166 0 6px,#fff 6px 12px)}
+.flame{position:absolute;left:-4px;bottom:44px;width:20px;height:32px;border-radius:50% 50% 45% 45%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 75%,#fff,#ffd84d 40%,#ff7b00 75%,transparent);box-shadow:0 0 30px 10px #ffae4266;transform-origin:bottom;animation:flick .18s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scale(1,.94) rotate(-4deg)}to{transform:scale(.92,1.08) rotate(4deg)}}
+.smoke{position:absolute;left:2px;bottom:46px;width:8px;height:8px;border-radius:50%;background:#ddd;opacity:0}
+#cake.out .flame{display:none}
+#cake.out .smoke{animation:smoke 2.5s ease-out 3}
+@keyframes smoke{0%{opacity:.8}100%{opacity:0;transform:translate(14px,-60px) scale(3.5)}}
+.jg{position:fixed;z-index:2;pointer-events:none;width:6px;height:6px;border-radius:50%;background:#eaff7a;box-shadow:0 0 12px 5px #d9ff4d99;animation:roam 9s ease-in-out infinite alternate,glow 1.3s ease-in-out infinite alternate}
+@keyframes roam{33%{translate:50px -40px}66%{translate:-40px -80px}to{translate:30px 40px}}
+@keyframes glow{from{opacity:.15}to{opacity:1}}
+#bal{display:block;margin:10px auto;width:130px;height:160px;border:0;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;background:radial-gradient(circle at 35% 30%,#ffc2d4,#ff4d7d 45%,#a80f45);color:#fff;font-size:44px;position:relative;animation:bob 2.4s ease-in-out infinite}
+#bal::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:34px;background:#a80f45}
+#bal{margin-bottom:44px}
+@keyframes bob{50%{translate:0 -12px}}
+#bmsg{font:italic 22px/1.5 Georgia,serif;color:#c9184a;animation:up .8s ease-out}
+.jarbox{margin:26px 0}
+#jar{background:none;border:0;padding:0;display:block;margin:auto}
+.lid{display:block;width:90px;height:18px;margin:auto;border-radius:6px;background:linear-gradient(90deg,#b8860b,#ffd166,#b8860b);transition:transform .3s}
+.glass{display:flex;flex-direction:column;justify-content:flex-end;width:130px;height:140px;padding:10px;box-sizing:border-box;font-size:26px;border:3px solid #9cc9e8;border-radius:28px;background:linear-gradient(100deg,#e3f4ff,#fff 40%,#d3ebfb)}
+.glass br{display:block}
+#jar.shake{animation:shake .5s}
+#jar.shake .lid{transform:translateY(-18px) rotate(-14deg)}
+@keyframes shake{25%{rotate:-9deg}75%{rotate:9deg}}
+#slip{background:#fff3b0;border-radius:6px;padding:14px;rotate:-2deg;font:italic 20px Georgia,serif;animation:slip .6s ease-out}
+@keyframes slip{from{opacity:0;transform:translateY(-70px) scale(.3)}}
+#lock{margin:26px 0}
+#key{font:inherit;text-align:center;padding:9px 12px;border-radius:99px;border:2px solid #c9184a;width:190px;max-width:100%;margin:4px}
+#lock button{font:inherit;border:0;border-radius:99px;padding:11px 20px;background:#c9184a;color:#fff;margin:4px}
+#lmsg{font:italic 21px/1.5 Georgia,serif;color:#c9184a}
+#lock.no #key{animation:shake .4s}
+#lock.yes #lmsg{animation:up .8s ease-out}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main>
+  <button id="start"><b>★</b>Kokab, is sitare ko chhuein</button>
+  <div id="count" class="hide" aria-live="assertive"></div>
+  <div id="game" class="hide">
+    <p>Kokab yani sitara. Ab ek ek sitare ko chhuein ✨</p>
+    <div id="stars"></div>
+    <p id="msg" aria-live="polite"></p>
+    <div id="end" class="hide">
+      <h1>Happy Birthday,<br>Meri Jaan Kokab!</h1>
+      <button id="cake" aria-label="Mombatti bujhayein">
+        <span class="candle"><span class="flame"></span><span class="smoke"></span></span>
+        <span class="tier t1"></span><span class="tier t2"></span><span class="plate"></span>
+      </button>
+      <p id="ctext">Kokab, wish maangein aur cake par tap karein</p>
+      <p>Aasman mein hazaron sitare hain, magar mera sitara sirf aap hain.</p>
+      <p><b>Mera waada: main hamesha aap ka khayal rakhunga 🤝</b></p>
+      <p>Sirf aap ka ❤️</p>
+      <form id="lock">
+        <p><b>Dil ka taala 🔒</b><br>Khufia lafz likhein. Ishara: main aap ko pyar se "M..." kehta hoon</p>
+        <input id="key" type="text" autocomplete="off" aria-label="Khufia lafz" placeholder="Yahan likhein">
+        <button type="submit">Kholein 🗝️</button>
+        <p id="lmsg" aria-live="polite"></p>
+      </form>
+      <div class="jarbox">
+        <p><b>Duaon ka martaban 🫙</b><br>Martaban par tap karein, har baar ek parchi niklegi</p>
+        <button id="jar" aria-label="Parchi nikalein"><span class="lid"></span><span class="glass">💌💖<br>✨💌<br>💖✨💌</span></button>
+        <p id="slip" class="hide" aria-live="polite"></p>
+      </div>
+      <p id="bhint">Aakhri tohfa: ghubara phorein 🎈</p>
+      <button id="bal" aria-label="Ghubara phorein">❤️</button>
+      <p id="bmsg" class="hide" aria-live="polite">Meri Kokab, aap meri zindagi ka sab se pyara tohfa hain. I love you ❤️</p>
+    </div>
+  </div>
+</main>
+<button id="moon" class="hide" aria-label="Chaand, khat kholein">🌙</button>
+<button id="shoot" class="hide" aria-label="Tootta sitara, wish maangein">★</button>
+<div id="khat" class="hide" role="dialog">
+  <p>Meri Kokab,</p>
+  <p>Aap ne chaand ko chhua, aur chaand sharma gaya. Us se kahin zyada khoobsurat jo saamne hai.</p>
+  <p>Raat ko jab bhi chaand dekhein, yaad rakhna ke koi hai jo aap ko apni jaan se barh kar chahta hai.</p>
+  <p>Hum dono ka saath hamesha chamakta rahe. Ameen 🤲</p>
+  <button>Dil mein rakh liya ❤️</button>
+</div>
+<div id="wish" class="hide" role="dialog">
+  <p>🌠 Tootta sitara pakar liya! Aankhein band kar ke wish maangein.</p>
+  <button>Maang li ✨</button>
+</div>
+<script>
+const $=id=>document.getElementById(id),cv=$('sky'),cx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,back=[],name=[],sparks=[],formed=false;
+function targets(){
+  const o=document.createElement('canvas');o.width=W;o.height=200;
+  const x=o.getContext('2d');
+  x.font='bold '+Math.min(W/4.2,120)+'px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('KOKAB',W/2,100);
+  const d=x.getImageData(0,0,W,200).data,pts=[];
+  for(let j=0;j<200;j+=5)for(let i=0;i<W;i+=5)if(d[(j*W+i)*4+3]>128)pts.push([i,j+H*.06]);
+  return pts;
+}
+function size(){
+  W=cv.width=innerWidth;H=cv.height=innerHeight;
+  back=Array.from({length:130},()=>[Math.random()*W,Math.random()*H,Math.random()*1.6+.3,Math.random()*6]);
+  name=targets().map(([tx,ty])=>({tx,ty,x:Math.random()*W,y:Math.random()*H}));
+}
+addEventListener('resize',()=>{if(innerWidth!==W)size()});
+size();
+function draw(t){
+  cx.clearRect(0,0,W,H);
+  cx.fillStyle='#fff';
+  back.forEach(([x,y,r,p])=>{cx.globalAlpha=still?.6:.35+.5*Math.abs(Math.sin(t/900+p));cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()});
+  cx.globalAlpha=1;
+  if(formed){
+    cx.fillStyle='#ffe9a8';
+    name.forEach(d=>{d.x+=(d.tx-d.x)*(still?1:.03);d.y+=(d.ty-d.y)*(still?1:.03);cx.beginPath();cx.arc(d.x,d.y,2,0,7);cx.fill()});
+  }
+  sparks=sparks.filter(p=>p.life-->0);
+  sparks.forEach(p=>{p.x+=p.dx;p.y+=p.dy;p.dy+=.03;cx.globalAlpha=p.life/80;cx.fillStyle=p.c;cx.strokeStyle=p.c;cx.lineWidth=2.5;cx.shadowBlur=8;cx.shadowColor=p.c;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.dx*5,p.y-p.dy*5);cx.stroke();cx.shadowBlur=0});
+  cx.globalAlpha=1;
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+function burst(){
+  if(still)return;
+  const x=W*.15+Math.random()*W*.7,y=H*.15+Math.random()*H*.35,c=['#ffb3c6','#ffd166','#fff','#ff4d6d','#c77dff'][Math.random()*5|0];
+  for(let i=0;i<60;i++){const a=i/60*Math.PI*2,v=1+Math.random()*2.5;sparks.push({x,y,dx:Math.cos(a)*v,dy:Math.sin(a)*v,life:80,c})}
+}
+const tune=[[392,.75],[392,.25],[440,1],[392,1],[523,1],[494,2],[392,.75],[392,.25],[440,1],[392,1],[587,1],[523,2],[392,.75],[392,.25],[784,1],[659,1],[523,1],[494,1],[440,2],[698,.75],[698,.25],[659,1],[523,1],[587,1],[523,2]];
+function play(){
+  const A=window.AudioContext||window.webkitAudioContext;
+  if(!A)return;
+  const a=new A();let t=a.currentTime+.1;
+  tune.forEach(([f,b])=>{
+    const o=a.createOscillator(),g=a.createGain(),d=b*.45;
+    o.type='triangle';o.frequency.value=f;
+    g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g).connect(a.destination);o.start(t);o.stop(t+d);t+=d;
+  });
+}
+$('start').onclick=()=>{
+  $('start').classList.add('hide');$('count').classList.remove('hide');play();
+  ['3','2','1'].forEach((n,i)=>setTimeout(()=>{$('count').textContent=n},i*900));
+  setTimeout(()=>{$('count').classList.add('hide');$('game').classList.remove('hide');formed=true;burst();$('moon').classList.remove('hide');$('shoot').classList.remove('hide')},2700);
+};
+const msgs=['Aap mujhe samajhti hain','Aap mujh par bharosa karti hain','Aap meri sab se achhi dost aur meri partner in crime hain','Meri takleef par aap ki aankhein bhar aati hain','Aap meri jaan ka tota aur meri jungli billi hain 🦜🐱'];
+const opened=new Set();
+msgs.forEach((m,i)=>{
+  const b=document.createElement('button');b.textContent='★';b.setAttribute('aria-label','Sitara '+(i+1));
+  b.onclick=()=>{
+    b.classList.add('lit');opened.add(i);
+    const p=$('msg');p.textContent=m;p.classList.remove('in');void p.offsetWidth;p.classList.add('in');burst();
+    if(opened.size===msgs.length&&$('end').classList.contains('hide')){
+      setTimeout(()=>{$('end').classList.remove('hide');for(let k=0;k<8;k++)setTimeout(burst,k*350);$('end').scrollIntoView({behavior:'smooth'})},1200);
+    }
+  };
+  $('stars').appendChild(b);
+});
+$('moon').onclick=()=>{$('wish').classList.add('hide');$('khat').classList.remove('hide')};
+$('shoot').onclick=()=>{$('khat').classList.add('hide');$('wish').classList.remove('hide');burst()};
+$('khat').querySelector('button').onclick=()=>$('khat').classList.add('hide');
+$('wish').querySelector('button').onclick=()=>{$('wish').classList.add('hide');burst();burst()};
+function emoji(cls,text,css,ms){
+  if(still)return;
+  const e=document.createElement('div');e.className=cls;e.textContent=text;e.style.cssText=css;
+  document.body.appendChild(e);setTimeout(()=>e.remove(),ms);
+}
+// aakhri paigham ke saath urti laltainein aur dil
+new MutationObserver((_,o)=>{
+  if($('end').classList.contains('hide'))return;
+  o.disconnect();
+  for(let i=0;i<30;i++)setTimeout(()=>{
+    const d=6+Math.random()*4;
+    emoji('fl',['🏮','💖','🎈','🌸'][i%4],'left:'+Math.random()*90+'%;font-size:'+(24+Math.random()*26)+'px;animation-duration:'+d+'s',d*1000);
+  },i*300);
+}).observe($('end'),{attributes:true});
+addEventListener('pointerdown',e=>emoji('tp','✨','left:'+(e.clientX-10)+'px;top:'+(e.clientY-14)+'px;font-size:22px',1000));
+[[10,30],[75,45],[40,70],[85,75]].forEach(([x,y],i)=>{
+  const b=document.createElement('div');b.className='bf';const c=['#ff8fab','#ffd166','#c77dff','#6ecbff'][i];
+  b.innerHTML='<svg width="46" height="38" viewBox="0 0 50 42"><g class="wing" fill="'+c+'" stroke="#fff" stroke-width="1"><path d="M25 20C16 0 2 0 3 11s10 13 22 9C14 21 7 27 11 35s13 2 14-15z"/><path d="M25 20C34 0 48 0 47 11s-10 13-22 9c11 1 18 7 14 15s-13 2-14-15z"/></g><path d="M25 12v22M25 13l-5-9M25 13l5-9" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';b.setAttribute('aria-hidden','true');
+  b.style.cssText='left:'+x+'%;top:'+y+'%;animation-delay:-'+i*3.5+'s';
+  document.body.appendChild(b);
+});
+$('cake').onclick=()=>{$('cake').classList.add('out');$('ctext').textContent='Aap ki har wish poori ho, meri jaan. Ameen!';for(let k=0;k<6;k++)setTimeout(burst,k*300)};
+for(let i=0;i<14;i++){
+  const f=document.createElement('div');f.className='jg';f.setAttribute('aria-hidden','true');
+  f.style.cssText='left:'+Math.random()*92+'%;top:'+(15+Math.random()*78)+'%;animation-delay:-'+Math.random()*9+'s';
+  document.body.appendChild(f);
+}
+$('bal').onclick=()=>{
+  $('bal').classList.add('hide');$('bhint').classList.add('hide');$('bmsg').classList.remove('hide');
+  for(let i=0;i<24;i++)emoji('tp',['❤️','✨','🌸','💖'][i%4],'left:'+Math.random()*92+'vw;top:'+(30+Math.random()*55)+'vh;font-size:'+(20+Math.random()*24)+'px',1000);
+  for(let k=0;k<5;k++)setTimeout(burst,k*250);
+};
+const parchi=['Allah aap ko hamesha khush rakhe','Aap ki muskurahat kabhi kam na ho','Aap ko sehat aur sukoon mile','Hamara ghar pyar se bhara rahe','Aap ki har jaiz dua qubool ho','Hum har saal ye din saath manayein'];
+let n=0;
+$('jar').onclick=()=>{
+  const j=$('jar'),p=$('slip');
+  j.classList.remove('shake');p.classList.add('hide');void j.offsetWidth;j.classList.add('shake');
+  setTimeout(()=>{p.textContent=parchi[n++%parchi.length]+' 🤲';p.classList.remove('hide')},350);
+};
+$('lock').onsubmit=e=>{
+  e.preventDefault();
+  const f=$('lock'),ok=$('key').value.trim().toLowerCase()==='moti';
+  f.classList.remove('no','yes');void f.offsetWidth;f.classList.add(ok?'yes':'no');
+  $('lmsg').textContent=ok?'Taala khul gaya 🔓 Moti, mere dil ki chaabi sirf aap ke paas hai ❤️':'Ye lafz nahin, dobara koshish karein 🙈';
+  if(ok)for(let k=0;k<5;k++)setTimeout(burst,k*250);
+};
+</script>
+</body>
+</html>
